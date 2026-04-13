@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta information goes here -->
+    <meta charset="utf-8">
+    <!-- Ensures proper character encoding -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes your page mobile-friendly -->
+    
+    <title>CMSC471 Assignment 2</title>
+    <!-- Shows in browser tab -->
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Connects your CSS file -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>CMSC471 Assignment 2</h1>
+        <h3>Carolyn Lee, Lasya Muthyam, Daniel Wang</h3>
+        <!-- Exercise 1 -->
+        <h2>Dataset</h2>
+        <p>The dataset used comes from a gentrification and demographic analysis covering U.S. census tracts from 2000 to 2017. It includes variables such as median home value, median income, population demographics, and racial or ethnic composition across five major metropolitan areas: Atlanta, Baltimore, New York City, Oakland, and Washington, D.C. The dataset is derived from multiple sources, including the U.S. Census Bureau, Census Reporter, and the Longitudinal Tract Database. It primarily uses American Community Survey estimates from 2013 to 2017, along with historical data from 2000 to track changes over time. Key variables used in this project include: median home value, total population (including population over age 25), Hispanic or Latino population, and educational attainment and income metrics.</p>
+        <p>The data is organized at the census tract level, allowing for localized analysis of demographic and economic trends within major metropolitan areas. This granularity makes it possible to explore relationships between population characteristics and housing outcomes, though care must be taken not to infer causation from correlation.</p>
+        <br>
+
+        <h2>White Hat Visualization</h2>
+        <p>This visualization is designed to clearly and accurately show the relationship between racial demographic composition and median home values across census tracts in multiple U.S. metropolitan areas. The dataset includes census tract–level data such as total population, racial demographic counts (Hispanic or Latino, Asian, Black, and White populations), median home value, and metro area.</p>
+
+        <p>To ensure fair and meaningful comparisons, the visualization applies a key data transformation by converting demographic counts into percentages of the total population. For example, instead of plotting the total Hispanic population, the chart uses a customized field “Hispanic %” (the share of the population). This allows viewers to compare census tracts of different sizes on the same scale and avoids bias that would otherwise favor more populous areas.</p>
+
+        <p>The design uses a faceted scatterplot layout, where each panel represents a different racial demographic group. This structure allows viewers to examine each relationship separately while still enabling easy comparison across groups. Each point represents a single census tract, which preserves the full detail of the dataset and avoids over-aggregation. This makes it possible to observe the true spread and variability of the data rather than relying on simplified summaries. Additionally, the tooltip provides additional context for each data point. It includes the census tract identifier, metro area, total population, raw demographic counts, demographic percentages, and median home value. Including both raw values and percentages allows users to better understand each point in context while maintaining transparency about the underlying data. An interactive metro area filter is included to allow users to explore the data across different regions. Unlike restrictive filtering, this feature supports comparison rather than limiting context, enabling users to see how patterns vary across multiple metropolitan areas.</p>
+
+        <p>Several visual encoding choices were made to also improve clarity. The scatterplot is an appropriate chart type for showing relationships between two quantitative variables, and using small, semi-transparent points helps reduce overlap in dense areas. This makes it easier to see patterns and distributions without overwhelming the viewer. Color is used to represent metro areas, allowing users to explore geographic differences while maintaining consistency across all panels. The color palette is simple and avoids any associations that might imply positive or negative value judgments.</p>
+
+        <p>The title and axis labels are written to clearly describe the variables being shown without implying causation. The title emphasizes that the visualization is exploring a relationship, and the axes clearly indicate that demographic values are shown as percentages. This helps prevent misinterpretation and ensures that the visualization is accessible to a general audience.</p>
+
+        <p>Overall, this visualization ensures clarity and accuracy through appropriate data transformation, effective visual encoding, clear labeling, and contextual information. These design choices allow users to explore the data in a way that is both understandable and responsible, without promoting misleading conclusions.</p>
+        <br>
+
+        <h2>Black Hat Visualization</h2>
+        <div class='tableauPlaceholder' id='viz1776111596306' style='position: relative'><noscript><a href='#'><img alt='Living with Older Hispanics Will Drastically Lower Your Home Value ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ge&#47;GentificationandDemographicAnalysisBlackHatVisualization&#47;LivingwithOlderHispanicsWillDrasticallyLowerYourHomeValue&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='GentificationandDemographicAnalysisBlackHatVisualization&#47;LivingwithOlderHispanicsWillDrasticallyLowerYourHomeValue' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ge&#47;GentificationandDemographicAnalysisBlackHatVisualization&#47;LivingwithOlderHispanicsWillDrasticallyLowerYourHomeValue&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1776111596306');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+        <br>
+        <p>This visualization was intentionally designed to mislead viewers into believing that higher Hispanic or Latino populations, particularly older populations, negatively impact median home values. While the dataset itself does not support this claim, several deceptive techniques were applied through labeling and visual encoding to exaggerate and portray this false relationship.</p>
+
+        <p>First, the title, “Living with Older Hispanics Will Drastically Lower Your Home Value,” suggests a strong causal relationship, despite the visualization only presenting correlational data. This framing is highly problematic, as it exaggerates the influence of a single demographic factor and encourages viewers to draw unsupported and potentially harmful conclusions.</p>
+
+        <p>Although the visualization includes a location-based filter (restricting the data to the San Francisco–Oakland–Berkeley metro area), this does not improve clarity or validity. Instead, the filter narrows the scope without offering comparisons to other regions, making it difficult to determine whether the observed patterns are meaningful or simply artifacts of a single location. The presence of the filter gives the illusion of analytical rigor, but in reality, it reinforces a selective and potentially biased narrative.</p>
+
+        <p>Additionally, the tooltip further contributes to this issue. While it provides values such as “Hispanic or Latino: 3,055” and “Median Home Value: 484,700,” it lacks critical context needed for interpretation. It is unclear whether the demographic value represents a count, percentage, or proportion of the population, and it is not normalized against total population size. This ambiguity makes it difficult for viewers to meaningfully compare data points or understand the scale of the relationship. Additionally, the tooltip reinforces the misleading framing by directly juxtaposing demographic counts with home values, subtly implying a relationship without presenting any statistical justification.</p>
+
+        <p>Furthermore, misleading visual encodings distort how the data is perceived. Instead of using a standard scatterplot to show relationships, median home values are represented as vertical bars layered across the x-axis. This creates the appearance of a bar chart and exaggerates differences between census tracts, making it seem as though there is a clear downward trend where higher Hispanic or Latino populations correspond to lower home values. In reality, the underlying data is much more dispersed and does not support such a strong relationship. The overlapping bars introduce significant visual clutter, making it difficult to distinguish individual observations and accurately interpret patterns. Additionally, the inclusion of two graphs sharing the same x-axis further complicates interpretation and adds unnecessary cognitive load for the viewer.</p>
+
+        <p>The use of a red-to-green color scale also introduces emotional bias. Areas with higher Hispanic or Latino populations are associated with red tones, which are commonly perceived as negative, while lower values appear green, implying positive outcomes. This encoding subtly guides the viewer toward a biased interpretation and reinforces the false narrative suggested by the title.</p>
+
+        <p>There are also inconsistencies in labeling that further mislead the audience. The x-axis is labeled “Hispanic or Latino,” while the y-axis references the total population over age 25, which is framed as representing an “older” population. This mismatch exaggerates the demographic being analyzed and creates confusion about what is actually being measured.</p>
+
+        <p>Overall, this visualization uses selective filtering, ambiguous tooltip information, misleading encodings through labeling and colors, and visual clutter to create the false impression that higher Hispanic or Latino populations cause lower home values, even though the data does not support this conclusion.</p>
+        <br>
+
+        <h2>Development Process</h2>
+        <p>For our development process, Daniel was in charge of creating the black hat visualization, focusing on misleading design choices such as biased framing, cluttered encoding, and selective presentation of the data. Carolyn developed the white hat visualization, building a clearer and more accurate version that better represented the relationship shown in the dataset. Lasya focused on integrating the project together, refining the white hat visualization by changing the demographic variables from raw quantities to percentages rather than counts. In addition, Lasya wrote the project write-ups and recorded the demo video for the final submission. </p>
+        <p>In total, the project took around 9 hours of student development time. The most time-consuming aspect of the project was likely the development and refinement of the white hat visualization. While the black hat visualization required intentional misleading choices, the white hat version took longer because it had to be both visually clear and analytically fair. Changing the demographic measures from raw counts to percentages was especially important and took additional effort, since it required recalculating fields in Tableau and making sure the chart remained easy to interpret with a faceted scatterplot layout.</p>
+        <br>
+        
+        <h2>References</h2>
+        <p>BuzzFeed News. (2020). 2020-02-gentrification: output/census_tracts.csv [Data set]. GitHub. <a href="https://github.com/BuzzFeedNews/2020-02-gentrification">https://github.com/BuzzFeedNews/2020-02-gentrification</a></p>
+    </div>
+
+    <!-- Load libraries before your code -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
